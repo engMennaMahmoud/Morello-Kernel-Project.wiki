@@ -99,6 +99,7 @@ CONFIG_OPTEE=y
 CONFIG_IMA_DISABLE_HTABLE=y						
 CONFIG_SECURITY_INFINIBAND=y		 [ depends on: CONFIG_SECURITY && CONFIG_INFINIBAND ]
 CONFIG_INTEGRITY_PLATFORM_KEYRING=y      [ depends on: ( CONFIG_INTEGRITY_ASYMMETRIC_KEYS ) && ( CONFIG_SYSTEM_BLACKLIST_KEYRING ) ]
+# CONFIG_INTEGRITY_AUDIT is not set      [ depends on: CONFIG_AUDIT ]
 ```
 
 ## The configurations that are not compiled and with error:
