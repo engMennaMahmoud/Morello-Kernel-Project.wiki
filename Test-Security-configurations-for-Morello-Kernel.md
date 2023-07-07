@@ -79,10 +79,11 @@ CONFIG_SECURITY_LANDLOCK=y
 # CONFIG_INTEGRITY is not set						
 CONFIG_INTEGRITY_SIGNATURE=y 							
 CONFIG_INTEGRITY_ASYMMETRIC_KEYS=y					
-CONFIG_IMA=y	
-CONFIG_IMA_ARCH_POLICY=y
-CONFIG_IMA_APPRAISE_BUILD_POLICY=y
-# CONFIG_IMA_APPRAISE_BOOTPARAM is not set							
+CONFIG_IMA=y
+CONFIG_IMA_APPRAISE=y
+CONFIG_IMA_ARCH_POLICY=y                                 [ depends on: ( CONFIG_KEXEC_SIG && CONFIG_IMA ) || CONFIG_IMA_APPRAISE ]
+CONFIG_IMA_APPRAISE_BUILD_POLICY=y                       [ depends on: CONFIG_IMA_APPRAISE && CONFIG_INTEGRITY_ASYMMETRIC_KEYS [ depends on CONFIG_INTEGRITY_SIGNATURE=y] ]
+# CONFIG_IMA_APPRAISE_BOOTPARAM is not set	         [ depends on: CONFIG_IMA_APPRAISE ]						
 CONFIG_IMA_MEASURE_PCR_IDX=y						
 CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y					
 # CONFIG_IMA_SIG_TEMPLATE is not set					
@@ -96,13 +97,13 @@ CONFIG_EVM_ADD_XATTRS=y
 CONFIG_DEFAULT_SECURITY_APPARMOR=y					
 CONFIG_IMA_WRITE_POLICY=y						
 CONFIG_IMA_READ_POLICY=y						
-CONFIG_IMA_APPRAISE=y							
-CONFIG_TEE=y								
-CONFIG_OPTEE=y								
+CONFIG_IMA_APPRAISE=y														
 CONFIG_IMA_DISABLE_HTABLE=y						
-CONFIG_SECURITY_INFINIBAND=y		 [ depends on: CONFIG_SECURITY && CONFIG_INFINIBAND ]
-CONFIG_INTEGRITY_PLATFORM_KEYRING=y      [ depends on: ( CONFIG_INTEGRITY_ASYMMETRIC_KEYS ) && ( CONFIG_SYSTEM_BLACKLIST_KEYRING ) ]
-# CONFIG_INTEGRITY_AUDIT is not set      [ depends on: CONFIG_AUDIT ]
+CONFIG_SECURITY_INFINIBAND=y		                 [ depends on: CONFIG_SECURITY && CONFIG_INFINIBAND ]
+CONFIG_INTEGRITY_PLATFORM_KEYRING=y                      [ depends on: ( CONFIG_INTEGRITY_ASYMMETRIC_KEYS ) && ( CONFIG_SYSTEM_BLACKLIST_KEYRING ) ]
+# CONFIG_INTEGRITY_AUDIT is not set                      [ depends on: CONFIG_AUDIT ]
+CONFIG_TEE=y								
+CONFIG_OPTEE=y	
 ```
 
 ## The configurations that are not compiled and with error:
@@ -143,4 +144,17 @@ make[2]: *** [/home/morello/workspace/linux/scripts/Makefile.build:500: certs] E
 make[1]: *** [/home/morello/workspace/linux/Makefile:1999: .] Error 2
 make[1]: Leaving directory '/home/morello/workspace/linux-out'
 make: *** [Makefile:231: __sub-make] Error 2
+```
+**`CONFIG_IMA_APPRAISE_MODSIG=y`** , **`depends on: ( CONFIG_IMA_APPRAISE ) && ( CONFIG_INTEGRITY_ASYMMETRIC_KEYS )`**
+
+```
+/home/morello/workspace/linux/scripts/sign-file.c:25:10: fatal error: 'openssl/opensslv.h' file not found
+#include <openssl/opensslv.h>
+         ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [/home/morello/workspace/linux/scripts/Makefile.host:111: scripts/sign-file] Error 1
+make[1]: *** [/home/morello/workspace/linux/Makefile:1261: scripts] Error 2
+make[1]: Leaving directory '/home/morello/workspace/linux-out'
+make: *** [Makefile:231: __sub-make] Error 2
+
 ```
