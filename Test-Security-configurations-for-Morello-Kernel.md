@@ -158,3 +158,31 @@ make[1]: Leaving directory '/home/morello/workspace/linux-out'
 make: *** [Makefile:231: __sub-make] Error 2
 
 ```
+
+
+## The Configurations which are their status not changed:
+
+```
+# CONFIG_HAVE_HARDENED_USERCOPY_ALLOCATOR is not set			
+CONFIG_SECURITY_NETWORK_XFRM=y					[ depends on: CONFIG_XFRM && CONFIG_SECURITY_NETWORK ]
+CONFIG_IMA_ARCH_POLICY=y                                        [ depends on: ONFIG_KEXEC_SIG && CONFIG_IMA) || CONFIG_IMA_APPRAISE) ]
+CONFIG_IMA_SECURE_AND_OR_TRUSTED_BOOT=y                         [ depends on: CONFIG_IMA_ARCH_POLICY ]
+CONFIG_LOCK_DOWN_IN_SECURE_BOOT=y					
+CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y					
+CONFIG_LOCK_DOWN_KERNEL_FORCE_INTEGRITY=y				
+CONFIG_LOCK_DOWN_KERNEL_FORCE_CONFIDENTIALITY=y			
+CONFIG_IMA_SECURE_AND_OR_TRUSTED_BOOT=y	
+# CONFIG_IMA_MEASURE_ASYMMETRIC_KEYS is not set			
+# CONFIG_IMA_NG_TEMPLATE is not set		
+			
+# CONFIG_IMA_DEFAULT_HASH is not set                            
+[ depends on: ( CONFIG_IMA ) && ( CONFIG_IMA_DEFAULT_HASH_SHA1 ) && ( CONFIG_IMA_DEFAULT_HASH_SHA256 ) && ( CONFIG_IMA_DEFAULT_HASH_SHA512 ) && ( CONFIG_IMA_DEFAULT_HASH_WP512 ) && ( CONFIG_IMA_DEFAULT_HASH_SM3 ) ]
+			
+# CONFIG_LSM is not set						
+[ depends on: 
+( CONFIG_DEFAULT_SECURITY_SMACK ) && 
+( CONFIG_DEFAULT_SECURITY_APPARMOR ) && 
+( CONFIG_DEFAULT_SECURITY_TOMOYO ) && 
+( CONFIG_DEFAULT_SECURITY_DAC ) ]
+
+```
