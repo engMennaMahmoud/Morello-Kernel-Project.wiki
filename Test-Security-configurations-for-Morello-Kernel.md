@@ -104,6 +104,9 @@ CONFIG_INTEGRITY_PLATFORM_KEYRING=y                      [ depends on: ( CONFIG_
 # CONFIG_INTEGRITY_AUDIT is not set                      [ depends on: CONFIG_AUDIT ]
 CONFIG_TEE=y								
 CONFIG_OPTEE=y	
+CONFIG_SECURITY_LOCKDOWN_LSM=y
+CONFIG_IMA_APPRAISE_MODSIG=y
+CONFIG_INTEGRITY_TRUSTED_KEYRING=y
 ```
 
 ## The Configurations which are their status not changed:
