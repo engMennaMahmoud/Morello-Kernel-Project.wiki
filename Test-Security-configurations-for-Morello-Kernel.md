@@ -120,19 +120,6 @@ make[1]: Leaving directory '/home/morello/workspace/linux-out'
 make: *** [Makefile:231: __sub-make] Error 2
 ```
 
-**`CONFIG_INTEGRITY_TRUSTED_KEYRING=y`**, **`depends on:( CONFIG_SYSTEM_TRUSTED_KEYRING ) && ( CONFIG_INTEGRITY_ASYMMETRIC_KEYS ) && ( CONFIG_INTEGRITY_SIGNATURE ).`**
-
-```
-/home/morello/workspace/linux/certs/extract-cert.c:21:10: fatal error: 'openssl/bio.h' file not found
-#include <openssl/bio.h>
-         ^~~~~~~~~~~~~~~
-1 error generated.
-make[3]: *** [/home/morello/workspace/linux/scripts/Makefile.host:111: certs/extract-cert] Error 1
-make[2]: *** [/home/morello/workspace/linux/scripts/Makefile.build:500: certs] Error 2
-make[1]: *** [/home/morello/workspace/linux/Makefile:1999: .] Error 2
-make[1]: Leaving directory '/home/morello/workspace/linux-out'
-make: *** [Makefile:231: __sub-make] Error 2
-```
 **`CONFIG_IMA_APPRAISE_MODSIG=y`** , **`depends on: ( CONFIG_IMA_APPRAISE ) && ( CONFIG_INTEGRITY_ASYMMETRIC_KEYS )`**
 
 ```
@@ -147,7 +134,19 @@ make: *** [Makefile:231: __sub-make] Error 2
 
 ```
 
+**`CONFIG_INTEGRITY_TRUSTED_KEYRING=y`**, **`depends on:( CONFIG_SYSTEM_TRUSTED_KEYRING ) && ( CONFIG_INTEGRITY_ASYMMETRIC_KEYS ) && ( CONFIG_INTEGRITY_SIGNATURE ).`**
 
+```
+/home/morello/workspace/linux/certs/extract-cert.c:21:10: fatal error: 'openssl/bio.h' file not found
+#include <openssl/bio.h>
+         ^~~~~~~~~~~~~~~
+1 error generated.
+make[3]: *** [/home/morello/workspace/linux/scripts/Makefile.host:111: certs/extract-cert] Error 1
+make[2]: *** [/home/morello/workspace/linux/scripts/Makefile.build:500: certs] Error 2
+make[1]: *** [/home/morello/workspace/linux/Makefile:1999: .] Error 2
+make[1]: Leaving directory '/home/morello/workspace/linux-out'
+make: *** [Makefile:231: __sub-make] Error 2
+```
 ## The Configurations which are their status not changed:
 
 ```
