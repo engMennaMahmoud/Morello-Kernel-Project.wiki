@@ -108,18 +108,6 @@ CONFIG_OPTEE=y
 
 ## The configurations that are not compiled and with error:
 
-**`CONFIG_SECURITY_LOCKDOWN_LSM=y`**
-```
-/home/morello/workspace/linux/scripts/sign-file.c:25:10: fatal error: 'openssl/opensslv.h' file not found
-#include <openssl/opensslv.h>
-         ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-make[2]: *** [/home/morello/workspace/linux/scripts/Makefile.host:111: scripts/sign-file] Error 1
-make[1]: *** [/home/morello/workspace/linux/Makefile:1261: scripts] Error 2
-make[1]: Leaving directory '/home/morello/workspace/linux-out'
-make: *** [Makefile:231: __sub-make] Error 2
-```
-
 **`CONFIG_SECURITY_LOCKDOWN_LSM=y`**, **`depends on: CONFIG_SECURITY`**.
 ```
 /home/morello/workspace/linux/scripts/sign-file.c:25:10: fatal error: 'openssl/opensslv.h' file not found
