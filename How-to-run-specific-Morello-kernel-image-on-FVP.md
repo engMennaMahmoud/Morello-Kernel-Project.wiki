@@ -125,4 +125,4 @@ make[1]: Leaving directory '/home/morello/workspace/linux-out'
 make: *** [Makefile:231: __sub-make] Error 2
 ```
 
-# Fixed By installing **`libssl-dev`** `apt-get install libssl-dev` in `linux-morello-sdk` container
+### Fixed By installing `libssl-dev` `apt-get install libssl-dev` in `linux-morello-sdk` container
