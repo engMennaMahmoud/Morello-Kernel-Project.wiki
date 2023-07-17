@@ -83,7 +83,7 @@ You should then be able to use the following instructions:
     ```
 
 
-## The configurations that are not compiled and with error:
+## The configurations that are not compiled with error:
 
 **`CONFIG_SECURITY_LOCKDOWN_LSM=y`**
 ```
