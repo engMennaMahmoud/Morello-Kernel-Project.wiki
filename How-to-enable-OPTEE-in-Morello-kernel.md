@@ -50,6 +50,7 @@ index 98da206cd761..780a094f16ac 100644
         void __user *uarg = (void __user *)arg;
 --
 ```
+> This patch was sent but needs to resend `V2` and this will happened after successfully running OPtee. 
 > This till the patch is merged.
 ***
 ###### NOTE 2 :
