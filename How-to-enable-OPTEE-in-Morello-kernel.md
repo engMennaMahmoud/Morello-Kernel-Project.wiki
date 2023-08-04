@@ -52,8 +52,6 @@ index 98da206cd761..780a094f16ac 100644
 ```
 > This till the patch is merged.
 ***
-
-***
 ###### NOTE 2 :
 
 ###### * CONFIG_TEE: depends on: [CONFIG_HAVE_ARM_SMCCC](https://cateee.net/lkddb/web-lkddb/HAVE_ARM_SMCCC.html) || [CONFIG_COMPILE_TEST](https://cateee.net/lkddb/web-lkddb/COMPILE_TEST.html) || [CONFIG_CPU_SUP_AMD](https://cateee.net/lkddb/web-lkddb/CPU_SUP_AMD.html)
