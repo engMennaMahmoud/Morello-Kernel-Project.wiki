@@ -37,9 +37,11 @@ wget -O FVP_Morello_0.11_34.tgz https://developer.arm.com/-/media/Arm%20Develope
 tar -xzvf FVP_Morello_0.11_34.tgz
 ./FVP_Morello.sh --force --destination ./FVP_Morello
 
-```
 Please answer with one of: 'yes' or 'no/quit'
 Do you agree to the above terms and conditions? yes
+
+```
+
 
 6. Then clone the relevant firmware for the board in <optee-project>:
 
