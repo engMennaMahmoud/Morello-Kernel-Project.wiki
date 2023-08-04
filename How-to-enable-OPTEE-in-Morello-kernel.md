@@ -140,4 +140,13 @@ index 2f1f658caaad..78f9193903be 100644
 ```
 After this step is complete you should be able to start the model and see the optee image booting issuing the command "make run-only" from <optee-project>/build. It will fail because you do not have the correct kernel and the correct device tree.
 
-8. 
+8. To install the correct kernel and device tree you need to mount the "boot-fat.uefi.img" image as follows:
+
+```
+cd <optee-project>/out
+mkdir -p mnt
+sudo mount -o loop boot-fat.uefi.img mnt/
+cd mnt
+
+```
+9. Copy here the Morello kernel Image that was created from step 3 `linux-out/arch/arm64/boot/Image` and dtb file  "morello-fvp.dtb" found here `linux-out/arch/arm64/boot/dts/arm/morello-fvp.dtb` which you need to rename into "fvp.dtb" in `mnt` directory making sure that they are named "Image" and "fvp.dtb".
