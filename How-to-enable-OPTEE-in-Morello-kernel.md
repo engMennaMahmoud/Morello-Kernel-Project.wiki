@@ -10,9 +10,9 @@ CONFIG_OPTEE=y
 ***
 ###### NOTES :
 
-> CONFIG_TEE: depends on: [CONFIG_HAVE_ARM_SMCCC](https://cateee.net/lkddb/web-lkddb/HAVE_ARM_SMCCC.html) || [CONFIG_COMPILE_TEST](https://cateee.net/lkddb/web-lkddb/COMPILE_TEST.html) || [CONFIG_CPU_SUP_AMD](https://cateee.net/lkddb/web-lkddb/CPU_SUP_AMD.html)
+###### CONFIG_TEE: depends on: [CONFIG_HAVE_ARM_SMCCC](https://cateee.net/lkddb/web-lkddb/HAVE_ARM_SMCCC.html) || [CONFIG_COMPILE_TEST](https://cateee.net/lkddb/web-lkddb/COMPILE_TEST.html) || [CONFIG_CPU_SUP_AMD](https://cateee.net/lkddb/web-lkddb/CPU_SUP_AMD.html)
 
-> CONFIG_OPTEE: depends on: ( [CONFIG_HAVE_ARM_SMCCC](https://cateee.net/lkddb/web-lkddb/HAVE_ARM_SMCCC.html) ) && ( [CONFIG_MMU](https://cateee.net/lkddb/web-lkddb/MMU.html) )
+###### CONFIG_OPTEE: depends on: ( [CONFIG_HAVE_ARM_SMCCC](https://cateee.net/lkddb/web-lkddb/HAVE_ARM_SMCCC.html) ) && ( [CONFIG_MMU](https://cateee.net/lkddb/web-lkddb/MMU.html) )
 ***
 
 3. Compile Morello kernel ` make mrproper && make morello_transitional_pcuabi_defconfig && make `.
