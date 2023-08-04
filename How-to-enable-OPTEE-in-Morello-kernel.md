@@ -8,7 +8,53 @@ CONFIG_OPTEE=y
 
 ```
 ***
-###### NOTES :
+###### Note 1 : 
+
+> This error will be generated after compiling the Morello when enabling 'CONFIG_TEE' and 'CONFIG_OPTEE':
+
+```
+/home/morello/workspace/linux/drivers/tee/tee_core.c:851:20: error: incompatible function
+pointer types initializing 'long (*)(struct file *, unsigned int, user_uintptr_t)'
+(aka 'long (*)(struct file *, unsigned int, unsigned __intcap)') with an expression
+of type 'long (struct file *, unsigned int, unsigned long)' [-Werror,-Wincompatible-function-pointer-types]
+        .unlocked_ioctl = tee_ioctl,
+                          ^~~~~~~~~
+1 error generated.
+make[4]: *** [/home/morello/workspace/linux/scripts/Makefile.build:250: drivers/tee/tee_core.o] Error 1
+make[3]: *** [/home/morello/workspace/linux/scripts/Makefile.build:500: drivers/tee] Error 2
+make[2]: *** [/home/morello/workspace/linux/scripts/Makefile.build:500: drivers] Error 2
+make[1]: *** [/home/morello/workspace/linux/Makefile:1999: .] Error 2
+make[1]: Leaving directory '/home/morello/workspace/linux-out'
+make: *** [Makefile:231: __sub-make] Error 2
+```
+
+> fix it by changing type 'unsigned long' to 'user_uintptr_t'.
+
+```patch
+---
+ drivers/tee/tee_core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/tee/tee_core.c b/drivers/tee/tee_core.c
+index 98da206cd761..780a094f16ac 100644
+--- a/drivers/tee/tee_core.c
++++ b/drivers/tee/tee_core.c
+@@ -815,7 +815,7 @@ static int tee_ioctl_supp_send(struct tee_context *ctx,
+        return rc;
+ }
+
+-static long tee_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
++static long tee_ioctl(struct file *filp, unsigned int cmd, user_uintptr_t arg)
+ {
+        struct tee_context *ctx = filp->private_data;
+        void __user *uarg = (void __user *)arg;
+--
+```
+> This till the patch is merged.
+***
+
+***
+###### NOTE 2 :
 
 ###### * CONFIG_TEE: depends on: [CONFIG_HAVE_ARM_SMCCC](https://cateee.net/lkddb/web-lkddb/HAVE_ARM_SMCCC.html) || [CONFIG_COMPILE_TEST](https://cateee.net/lkddb/web-lkddb/COMPILE_TEST.html) || [CONFIG_CPU_SUP_AMD](https://cateee.net/lkddb/web-lkddb/CPU_SUP_AMD.html)
 ###### * CONFIG_OPTEE: depends on: ( [CONFIG_HAVE_ARM_SMCCC](https://cateee.net/lkddb/web-lkddb/HAVE_ARM_SMCCC.html) ) && ( [CONFIG_MMU](https://cateee.net/lkddb/web-lkddb/MMU.html) )
