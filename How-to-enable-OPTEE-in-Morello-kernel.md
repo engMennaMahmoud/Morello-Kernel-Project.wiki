@@ -155,5 +155,7 @@ cd mnt
 
 10. Then Sync ` sync `.
 11. Back to `out` directory then unmount `sudo umount mnt`.
+12. Go again in <optee-project>/build and issue `make run-only` the FVP will run with Morello kernel and to check run `uname -a` to check kernel name.
 
+13. Run `xtest` to test OPTEE. 
 
