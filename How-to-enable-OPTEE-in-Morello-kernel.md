@@ -138,4 +138,6 @@ index 2f1f658caaad..78f9193903be 100644
  	$(FVP_PATH)/$(FVP_BIN) $(FVP_ARGS) $(FVP_EXTRA_ARGS)
 
 ```
+After this step is complete you should be able to start the model and see the optee image booting issuing the command "make run-only" from <optee-project>/build. It will fail because you do not have the correct kernel and the correct device tree.
 
+8. 
