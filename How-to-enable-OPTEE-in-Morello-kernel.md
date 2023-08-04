@@ -51,7 +51,7 @@ git clone https://git.morello-project.org/morello/fvp-firmware.git
 
 7. Then patch the <optee-project>/build/Makefile as follows:
 
-```
+```patch
 diff --git a/[fvp.mk](http://fvp.mk/) b/[fvp.mk](http://fvp.mk/)
 index 2f1f658caaad..78f9193903be 100644
 --- a/[fvp.mk](http://fvp.mk/)
