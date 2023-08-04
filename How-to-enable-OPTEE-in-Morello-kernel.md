@@ -47,5 +47,93 @@ Do you agree to the above terms and conditions? yes
 cd <optee-project>
 git clone https://git.morello-project.org/morello/fvp-firmware.git
 
-``
+```
+
+7. Then patch the <optee-project>/build/Makefile as follows:
+
+```
+diff --git a/[fvp.mk](http://fvp.mk/) b/[fvp.mk](http://fvp.mk/)
+index 2f1f658caaad..78f9193903be 100644
+--- a/[fvp.mk](http://fvp.mk/)
++++ b/[fvp.mk](http://fvp.mk/)
+@@ -52,16 +52,9 @@ else
+ EDK2_BUILD		?= RELEASE
+ endif
+ EDK2_BIN		?= $(EDK2_PLATFORMS_PATH)/Build/ArmVExpress-FVP-AArch64/$(EDK2_BUILD)_$(EDK2_TOOLCHAIN)/FV/FVP_$(EDK2_ARCH)_EFI.fd
+-FVP_USE_BASE_PLAT	?= n
+-ifeq ($(FVP_USE_BASE_PLAT),y)
+-FVP_PATH		?= $(ROOT)/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3
+-FVP_BIN			?= FVP_Base_RevC-2xAEMvA
++FVP_PATH		?= $(ROOT)/morello/FVP_Morello/models/Linux64_GCC-6.4/
++FVP_BIN			?= FVP_Morello
+ FVP_LINUX_DTB		?= $(LINUX_PATH)/arch/arm64/boot/dts/arm/fvp-base-revc.dtb
+-else
+-FVP_PATH		?= $(ROOT)/Foundation_Platformpkg/models/Linux64_GCC-9.3
+-FVP_BIN			?= Foundation_Platform
+-FVP_LINUX_DTB		?= $(LINUX_PATH)/arch/arm64/boot/dts/arm/foundation-v8-gicv3-psci.dtb
+-endif
+ ifeq ($(wildcard $(FVP_PATH)),)
+ $(error $(FVP_PATH) does not exist)
+ endif
+@@ -302,39 +295,26 @@
+ run: all
+ 	$(MAKE) run-only
+ 
+-ifeq ($(FVP_USE_BASE_PLAT),y)
+-FVP_ARGS ?= \
+-	-C bp.ve_sysregs.exit_on_shutdown=1 \
+-	-C cache_state_modelled=0 \
+-	-C pctl.startup=0.0.0.0 \
+-	-C cluster0.NUM_CORES=4 \
+-	-C cluster1.NUM_CORES=4 \
+-	-C cluster0.cpu0.enable_crc32=1 \
+-	-C cluster0.cpu1.enable_crc32=1 \
+-	-C cluster0.cpu2.enable_crc32=1 \
+-	-C cluster0.cpu3.enable_crc32=1 \
+-	-C cluster1.cpu0.enable_crc32=1 \
+-	-C cluster1.cpu1.enable_crc32=1 \
+-	-C cluster1.cpu2.enable_crc32=1 \
+-	-C cluster1.cpu3.enable_crc32=1 \
+-	-C bp.secure_memory=1 \
+-	-C bp.secureflashloader.fname=$(TF_A_PATH)/build/fvp/$(TF_A_BUILD)/bl1.bin \
+-	-C bp.flashloader0.fname=$(TF_A_PATH)/build/fvp/$(TF_A_BUILD)/fip.bin \
+-	-C bp.virtioblockdevice.image_path=$(BOOT_IMG)
+-ifeq ($(FVP_VIRTFS_ENABLE),y)
+-	FVP_ARGS += -C bp.virtiop9device.root_path=$(FVP_VIRTFS_HOST_DIR)
+-endif
+-else
+ FVP_ARGS ?= \
+-	--arm-v8.0 \
+-	--cores=4 \
+-	--secure-memory \
+-	--visualization \
+-	--gicv3 \
+-	--data="$(TF_A_PATH)/build/fvp/$(TF_A_BUILD)/bl1.bin"@0x0 \
+-	--data="$(TF_A_PATH)/build/fvp/$(TF_A_BUILD)/fip.bin"@0x8000000 \
+-	--block-device=$(BOOT_IMG)
+-endif
++        --data Morello_Top.css.scp.armcortexm7ct=../fvp-firmware/scp_romfw.bin@0x0 \
++        --data Morello_Top.css.mcp.armcortexm7ct=../fvp-firmware/mcp_romfw.bin@0x0 \
++        -C Morello_Top.soc.scp_qspi_loader.fname=../fvp-firmware/scp_fw.bin \
++        -C Morello_Top.soc.mcp_qspi_loader.fname=../fvp-firmware/mcp_fw.bin \
++        -C css.scp.armcortexm7ct.INITVTOR=0x0 \
++        -C css.mcp.armcortexm7ct.INITVTOR=0x0 \
++        -C css.trustedBootROMloader.fname=../fvp-firmware/bl1.bin \
++        -C board.ap_qspi_loader.fname=../fvp-firmware/fip.bin \
++        -C board.virtioblockdevice.image_path=$(BOOT_IMG) \
++        -C css.pl011_uart_ap.unbuffered_output=1 \
++        -C displayController=1 \
++        -C board.virtio_rng.enabled=1 \
++        -C board.virtio_rng.seed=0 \
++        -C num_clusters=2 \
++        -C num_cores=2 \
++        -C board.virtio_net.hostbridge.userNetworking=1 \
++        -C board.virtio_net.enabled=1 \
++        -C board.virtio_net.transport=legacy \
++        -C board.virtio_net.hostbridge.userNetPorts=5555=5555
+ 
+ run-only:
+ 	$(FVP_PATH)/$(FVP_BIN) $(FVP_ARGS) $(FVP_EXTRA_ARGS)
+
+```
 
