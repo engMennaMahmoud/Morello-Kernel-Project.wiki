@@ -152,3 +152,8 @@ cd mnt
 9. Copy here the Morello kernel Image that was created from step 3 `linux-out/arch/arm64/boot/Image` and dtb file  "morello-fvp.dtb" found here `linux-out/arch/arm64/boot/dts/arm/morello-fvp.dtb` which you need to rename into "fvp.dtb" in `mnt` directory.
 
 > making sure that they are named "Image" and "fvp.dtb".
+
+10. Then Sync ` sync `.
+11. Back to `out` directory then unmount `sudo umount mnt`.
+
+
