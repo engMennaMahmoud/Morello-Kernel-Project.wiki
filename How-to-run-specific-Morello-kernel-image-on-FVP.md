@@ -1,4 +1,4 @@
-To be able to work on Morello Kernel development on FVP:
+## To be able to work on Morello Kernel development and run it on FVP:
 
 1. Set up the [prerequisites](https://git.morello-project.org/morello/docs/-/blob/morello/mainline/common/prerequisites.rst).
 2. Follow these steps to run kernel using [Morello-SDK](https://git.morello-project.org/morello/morello-sdk/-/blob/morello/docs/docs/LINUX-KERNEL.md) container.
